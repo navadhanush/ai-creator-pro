@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d1c"><meta name="description" content="Personal Tamil and English AI content studio">
+<link rel="manifest" href="manifest.webmanifest">
+<title>AI Creator Pro</title>
+<style>
+:root{color-scheme:dark;--bg:#100d1c;--panel:#211a32;--purple:#8254e8;--muted:#bdb2d3}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#100d1c,#1b1230);color:#fff;font-family:system-ui,Arial,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 18px 50px}.brand{font-weight:900;font-size:26px;letter-spacing:.4px}.sub{color:var(--muted);font-size:14px;margin:6px 0 24px}
+h2{font-size:13px;letter-spacing:1px;color:#c4aaff;margin:24px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tool{border:1px solid #493768;background:var(--panel);color:#fff;border-radius:15px;padding:16px 12px;text-align:left;font-size:15px;min-height:76px}
+.tool.active{outline:2px solid #a78bfa;background:#352451}.tool span{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+.panel{background:#211a32;border:1px solid #493768;border-radius:18px;padding:16px}
+label{display:block;color:#d5c9e9;font-size:13px;margin:12px 0 7px}
+textarea,select,input{width:100%;border:1px solid #55416f;border-radius:12px;padding:13px;background:#151020;color:white;font:inherit}
+textarea{min-height:115px;resize:vertical}
+button.primary{width:100%;margin-top:14px;padding:15px;border:0;border-radius:13px;background:linear-gradient(90deg,#7544d6,#a05de8);color:white;font-weight:800;font-size:16px}
+.note,.status{font-size:13px;color:var(--muted);line-height:1.55}.status{color:#d8c6ff;margin-top:12px;white-space:pre-wrap}
+a{color:#c7aaff}footer{margin-top:24px;color:#9589a9;font-size:12px}
+</style>
+</head>
+<body><main>
+<div class="brand">✦ AI CREATOR PRO</div>
+<div class="sub">உங்கள் Personal AI Content Studio · Tamil + English</div>
+<div class="panel">
+  <div class="note">வணக்கம்! கீழே உள்ள கருவியைத் தேர்வு செய்து உங்கள் idea-வை எழுதுங்கள்.</div>
+  <h2>AI TOOLS</h2>
+  <div class="grid" id="tools">
+    <button class="tool active" data-tool="Text to Video">🎬 Text to Video<span>எழுத்திலிருந்து வீடியோ</span></button>
+    <button class="tool" data-tool="Photo to Video">🖼️ Photo to Video<span>படத்திலிருந்து வீடியோ</span></button>
+    <button class="tool" data-tool="AI Image">🎨 AI Image<span>படம் உருவாக்க</span></button>
+    <button class="tool" data-tool="Voice">🎙️ Tamil / English Voice<span>உரை வாசிப்பு</span></button>
+    <button class="tool" data-tool="YouTube Script">✍️ YouTube Script<span>கதை & ஸ்கிரிப்ட்</span></button>
+    <button class="tool" data-tool="Reels & Shorts">📱 Reels & Shorts<span>சமூக ஊடக வீடியோ</span></button>
+    <button class="tool" data-tool="Caption & Hashtags">#️⃣ Caption & Hashtags<span>தலைப்பு & குறிச்சொற்கள்</span></button>
+  </div>
+  <h2>CREATE CONTENT</h2>
+  <label for="lang">மொழி / Language</label>
+  <select id="lang"><option>Tamil</option><option>English</option><option>Tamil + English</option></select>
+  <label for="prompt">உங்கள் idea / Prompt</label>
+  <textarea id="prompt" placeholder="உங்கள் content idea-வை இங்கே எழுதுங்கள்..."></textarea>
+  <button class="primary" id="create">✦ Create</button>
+  <div class="status" id="status">தேர்வு: Text to Video</div>
+</div>
+<h2>IMPORTANT</h2>
+<p class="note">இது install செய்யக்கூடிய ஆரம்ப App வடிவம். உண்மையான AI video/image generation மற்றும் cloud voice சேவைகளுக்கு இணையத்தில் இயங்கும் AI service இணைப்பு தேவை. இலவச சேவைகளுக்கும் தினசரி வரம்புகள் இருக்கலாம். இந்த demo உங்கள் prompt-ஐ மட்டும் தயார் செய்கிறது; வீடியோ அல்லது படத்தை உருவாக்குவதாகக் கூறாது.</p>
+<footer>Personal edition · ஆரம்ப பதிப்பு</footer>
+</main>
+<script>
+let chosen="Text to Video";
+document.querySelectorAll(".tool").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".tool").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");chosen=b.dataset.tool;
+ document.getElementById("status").textContent="தேர்வு: "+chosen;
+}));
+document.getElementById("create").addEventListener("click",()=>{
+ const p=document.getElementById("prompt").value.trim();
+ const l=document.getElementById("lang").value;
+ document.getElementById("status").textContent=p
+ ? "உங்கள் "+chosen+" prompt தயார். மொழி: "+l+"\n\nPrompt:\n"+p+"\n\nAI உருவாக்க சேவையை இணைத்த பிறகே உண்மையான output கிடைக்கும்."
+ : "முதலில் உங்கள் idea-வை எழுதுங்கள்.";
+});
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
