@@ -1,10 +1,24 @@
 {
-  "name":"AI Creator Pro",
-  "short_name":"AI Creator",
-  "start_url":"./",
-  "display":"standalone",
-  "background_color":"#100d1c",
-  "theme_color":"#100d1c",
-  "description":"Personal Tamil and English AI content studio",
-  "icons":[]
+  "name": "AI Creator Pro",
+  "short_name": "AI Creator",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100d1c",
+  "theme_color": "#100d1c",
+  "description": "Personal Tamil and English AI Content Studio",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
